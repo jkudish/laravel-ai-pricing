@@ -3620,6 +3620,43 @@ return [
                 'additional_deliverables' => ['amount' => '0.1', 'per' => '1'],
             ],
         ],
+        'specstream:search' => [
+            'source' => 'https://specstream.ai/docs/web-search',
+            'notes' => 'Checked 2026-12-16. SpecStream Search API (GET or POST /v1/web-search) with speed=default: USD 5 per 1,000 calls of up to 10 results. num above 10 adds USD 0.006 for each started block of 10 further results, so additional_result_blocks counts started blocks (num 11 to 20 is one block), not results. compact and passages carry no published surcharge. Retail pay-as-you-go balance rate; search packs and top-up bonuses are account terms and are not applied. SpecStream reports price_usd on every reply; prefer that reported cost.',
+            'rates' => [
+                'requests' => ['amount' => '5', 'per' => '1000'],
+                'additional_result_blocks' => ['amount' => '0.006', 'per' => '1'],
+            ],
+        ],
+        'specstream:search-fast' => [
+            'source' => 'https://specstream.ai/docs/web-search',
+            'notes' => 'Checked 2026-12-16. SpecStream Search API (GET or POST /v1/web-search) with speed=fast: USD 1 per 1,000 calls of up to 10 results. num above 10 adds USD 0.0012 for each started block of 10 further results, so additional_result_blocks counts started blocks (num 11 to 20 is one block), not results. compact and passages carry no published surcharge. Retail pay-as-you-go balance rate; search packs and top-up bonuses are account terms and are not applied. SpecStream reports price_usd on every reply; prefer that reported cost.',
+            'rates' => [
+                'requests' => ['amount' => '1', 'per' => '1000'],
+                'additional_result_blocks' => ['amount' => '0.0012', 'per' => '1'],
+            ],
+        ],
+        'specstream:research-quick' => [
+            'source' => 'https://specstream.ai/docs/research',
+            'notes' => 'Checked 2026-12-16. SpecStream research report (POST /v1/research) at depth=quick: one fixed USD 0.1 per delivered report, taken from the balance once when the report completes; a cancelled report is not charged. The price covers its searches and page reads. Retail pay-as-you-go balance rate. SpecStream reports usage.charged_usd on the completed report; prefer that reported cost.',
+            'rates' => [
+                'research_requests' => ['amount' => '0.1', 'per' => '1'],
+            ],
+        ],
+        'specstream:research-standard' => [
+            'source' => 'https://specstream.ai/docs/research',
+            'notes' => 'Checked 2026-12-16. SpecStream research report (POST /v1/research) at depth=standard: one fixed USD 0.3 per delivered report, taken from the balance once when the report completes; a cancelled report is not charged. The price covers its searches and page reads. Retail pay-as-you-go balance rate. SpecStream reports usage.charged_usd on the completed report; prefer that reported cost.',
+            'rates' => [
+                'research_requests' => ['amount' => '0.3', 'per' => '1'],
+            ],
+        ],
+        'specstream:research-deep' => [
+            'source' => 'https://specstream.ai/docs/research',
+            'notes' => 'Checked 2026-12-16. SpecStream research report (POST /v1/research) at depth=deep: one fixed USD 1 per delivered report, taken from the balance once when the report completes; a cancelled report is not charged. The price covers its searches and page reads. Retail pay-as-you-go balance rate. SpecStream reports usage.charged_usd on the completed report; prefer that reported cost.',
+            'rates' => [
+                'research_requests' => ['amount' => '1', 'per' => '1'],
+            ],
+        ],
         'meta:muse-wonder-1.0' => [
             'source' => 'https://dev.meta.ai/docs/pricing-rate-limits',
             'notes' => 'Checked 2026-10-14. muse-wonder-1.0 on Meta Model API (https://api.meta.ai/v1, Responses, Chat Completions or Messages API), pay-as-you-go Standard mode; Contributor mode is not available for Muse Wonder, so the model ID selects one rate. Confirmed on https://dev.meta.ai/models/muse-wonder/ and https://dev.meta.ai/products/meta-model-api/: USD 4/M input, 0.20/M cached input, 20/M output. No long-context premium: one rate for every prompt length up to the 1,048,576-token context window, and one input rate for text, image, video, audio and PDF input. Reasoning tokens bill at the output rate (https://dev.meta.ai/docs/reasoning); every reasoning_effort level, including max, uses the same per-token price. Meta reports cached_tokens as a subset of input tokens; the package input partitions are exclusive, so pass uncached input as input_tokens and cache hits as cached_input_tokens. Prefix caching is automatic with no published cache-write or storage fee, so cache_write_input_tokens stays unpriced. web_searches counts web_search tool queries at USD 2.50 per 1,000 search queries, in addition to token cost; Meta documents each web_search_call output item as one search performed and documents no usage search counter, so callers must pass the count or the searches go unbilled. Meta-injected steering tokens are not billed or reported. Excludes Muse Wonder Full (subscription-only in Muse Code, no per-token price), Muse Code subscriptions, the USD 20 launch credit and OpenRouter. Muse Wonder is in preview; re-review on any pricing-page change.',

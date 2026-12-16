@@ -293,6 +293,11 @@ it('provides reviewed package pricing for stable provider SKUs', function (strin
     'Valyu Research fast' => ['valyu', 'research-fast', 'research_requests', '0.1', '1'],
     'Valyu Research heavy' => ['valyu', 'research-heavy', 'research_requests', '2.5', '1'],
     'Valyu Research max' => ['valyu', 'research-max', 'research_requests', '15', '1'],
+    'SpecStream Search' => ['specstream', 'search', 'requests', '5', '1000'],
+    'SpecStream Search fast' => ['specstream', 'search-fast', 'requests', '1', '1000'],
+    'SpecStream Research quick' => ['specstream', 'research-quick', 'research_requests', '0.1', '1'],
+    'SpecStream Research standard' => ['specstream', 'research-standard', 'research_requests', '0.3', '1'],
+    'SpecStream Research deep' => ['specstream', 'research-deep', 'research_requests', '1', '1'],
     'TypeSafe Jev 1.13 input' => ['typesafe', 'jev-1.13.0', 'input_tokens', '0.042', '1000000'],
     'TypeSafe Jev 1.13 free output' => ['typesafe', 'jev-1.13.0', 'output_tokens', '0', '1000000'],
     'xAI Grok 4.6' => ['xai', 'grok-4.6', 'searches', '5', '1000'],
@@ -1533,6 +1538,23 @@ it('quotes every Parallel processor and Valyu DeepResearch mode per run', functi
     // 2.50 task + 3 x 0.05 screenshots + 1 x 0.10 code run + 2 x 0.10 extra deliverables = 2.95.
     'Valyu heavy with tools' => ['valyu:research-heavy', ['research_requests' => 1, 'screenshot_urls' => 3, 'code_executions' => 1, 'additional_deliverables' => 2], '2.95'],
     'Valyu max' => ['valyu:research-max', ['research_requests' => 1], '15'],
+]);
+
+it('prices SpecStream searches above 10 results per started block of 10', function (string $sku, array $usage, string $expected): void {
+    $definition = packagePricingSource()->find(new ModelIdentity('specstream', $sku));
+    expect($definition)->not->toBeNull();
+    assert($definition !== null);
+
+    $quote = (new CostCalculator)->calculate(new Usage($usage), $definition);
+
+    expect($quote->cost?->amount->isEqualTo($expected))->toBeTrue()
+        ->and($quote->completeness)->toBe(CostCompleteness::Complete);
+})->with([
+    // SpecStream's own worked example: 100 fast results = USD 0.001 + 9 blocks x 0.0012 = 0.0118.
+    'fast, 100 results' => ['search-fast', ['requests' => 1, 'additional_result_blocks' => 9], '0.0118'],
+    // num 11 starts one block on the default tier: 0.005 + 0.006.
+    'default, 11 results' => ['search', ['requests' => 1, 'additional_result_blocks' => 1], '0.011'],
+    'standard report' => ['research-standard', ['research_requests' => 1], '0.3'],
 ]);
 
 it('prices Parallel Decisions per request, not per question or token', function (): void {
