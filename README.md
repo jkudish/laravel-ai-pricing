@@ -208,8 +208,8 @@ from a public minimum; use the effective price for the consuming account.
 Cloro bills credits at a plan-specific rate (USD 0.80 down to 0.36 per 1,000
 credits on monthly plans, checked 2026-11-27), so every Cloro identity is
 unavailable by default: `cloro:chatgpt`, `cloro:gemini`, `cloro:google-ai-mode`,
-`cloro:google-ai-overview`, `cloro:bing-ai-mode`, `cloro:google-search` and
-`cloro:google-news`. Configure the `credits` unit of each identity you use with
+`cloro:google-ai-overview`, `cloro:bing-ai-mode`, `cloro:meta-ai`,
+`cloro:google-search`, `cloro:google-news` and `cloro:bing-search`. Configure the `credits` unit of each identity you use with
 your plan's per-credit rate. Pass the credits a call costs: the async base cost,
 plus 2 for a synchronous call. For example, on a plan that charges USD 0.80 per
 1,000 credits:

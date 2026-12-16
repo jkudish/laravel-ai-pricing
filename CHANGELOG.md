@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Configured-only Cloro identities `cloro:meta-ai` and `cloro:bing-search`, fallback-blocked like the other Cloro identities until the account's per-credit `credits` rate is configured. Sources: <https://cloro.dev/pricing>, <https://cloro.dev/docs/guides/providers> (checked 2026-12-16).
+
 ## [0.4.5] - 2026-11-28
 
 ### Added
