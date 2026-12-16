@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Pricing snapshot v22 (retrieved 2026-12-16) adds SpecStream, checked 2026-12-16 against <https://specstream.ai/docs/web-search> and <https://specstream.ai/docs/research>:
+  - `specstream:search` (USD 5 per 1,000 calls) and `specstream:search-fast` (USD 1 per 1,000), each for up to 10 results, plus `additional_result_blocks` at USD 0.006 and 0.0012 per started block of 10 further results.
+  - `specstream:research-quick`, `-standard` and `-deep` at a fixed USD 0.10, 0.30 and 1 per delivered report (`research_requests`).
+
 ## [0.4.5] - 2026-11-28
 
 ### Added
