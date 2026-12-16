@@ -454,6 +454,8 @@ return [
         'cloro:google-ai-mode',
         'cloro:google-ai-overview',
         'cloro:bing-ai-mode',
+        'cloro:meta-ai',
+        'cloro:bing-search',
         'cloro:google-search',
         'cloro:google-news',
         'gemini:deep-research',
