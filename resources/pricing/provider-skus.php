@@ -8,8 +8,8 @@ declare(strict_types=1);
  * before changing rates, units, identities, or provenance.
  */
 return [
-    'version' => 21,
-    'retrieved_at' => '2026-11-28T07:18:49+00:00',
+    'version' => 22,
+    'retrieved_at' => '2026-12-16T01:46:15+00:00',
     'effective_at' => null,
     'currency' => 'USD',
     'fallback_blocked' => [
@@ -3603,6 +3603,43 @@ return [
                 'screenshot_urls' => ['amount' => '0.05', 'per' => '1'],
                 'code_executions' => ['amount' => '0.1', 'per' => '1'],
                 'additional_deliverables' => ['amount' => '0.1', 'per' => '1'],
+            ],
+        ],
+        'specstream:search' => [
+            'source' => 'https://specstream.ai/docs/web-search',
+            'notes' => 'Checked 2026-12-16. SpecStream Search API (GET or POST /v1/web-search) with speed=default: USD 5 per 1,000 calls of up to 10 results. num above 10 adds USD 0.006 for each started block of 10 further results, so additional_result_blocks counts started blocks (num 11 to 20 is one block), not results. compact and passages carry no published surcharge. Retail pay-as-you-go balance rate; search packs and top-up bonuses are account terms and are not applied. SpecStream reports price_usd on every reply; prefer that reported cost.',
+            'rates' => [
+                'requests' => ['amount' => '5', 'per' => '1000'],
+                'additional_result_blocks' => ['amount' => '0.006', 'per' => '1'],
+            ],
+        ],
+        'specstream:search-fast' => [
+            'source' => 'https://specstream.ai/docs/web-search',
+            'notes' => 'Checked 2026-12-16. SpecStream Search API (GET or POST /v1/web-search) with speed=fast: USD 1 per 1,000 calls of up to 10 results. num above 10 adds USD 0.0012 for each started block of 10 further results, so additional_result_blocks counts started blocks (num 11 to 20 is one block), not results. compact and passages carry no published surcharge. Retail pay-as-you-go balance rate; search packs and top-up bonuses are account terms and are not applied. SpecStream reports price_usd on every reply; prefer that reported cost.',
+            'rates' => [
+                'requests' => ['amount' => '1', 'per' => '1000'],
+                'additional_result_blocks' => ['amount' => '0.0012', 'per' => '1'],
+            ],
+        ],
+        'specstream:research-quick' => [
+            'source' => 'https://specstream.ai/docs/research',
+            'notes' => 'Checked 2026-12-16. SpecStream research report (POST /v1/research) at depth=quick: one fixed USD 0.1 per delivered report, taken from the balance once when the report completes; a cancelled report is not charged. The price covers its searches and page reads. Retail pay-as-you-go balance rate. SpecStream reports usage.charged_usd on the completed report; prefer that reported cost.',
+            'rates' => [
+                'research_requests' => ['amount' => '0.1', 'per' => '1'],
+            ],
+        ],
+        'specstream:research-standard' => [
+            'source' => 'https://specstream.ai/docs/research',
+            'notes' => 'Checked 2026-12-16. SpecStream research report (POST /v1/research) at depth=standard: one fixed USD 0.3 per delivered report, taken from the balance once when the report completes; a cancelled report is not charged. The price covers its searches and page reads. Retail pay-as-you-go balance rate. SpecStream reports usage.charged_usd on the completed report; prefer that reported cost.',
+            'rates' => [
+                'research_requests' => ['amount' => '0.3', 'per' => '1'],
+            ],
+        ],
+        'specstream:research-deep' => [
+            'source' => 'https://specstream.ai/docs/research',
+            'notes' => 'Checked 2026-12-16. SpecStream research report (POST /v1/research) at depth=deep: one fixed USD 1 per delivered report, taken from the balance once when the report completes; a cancelled report is not charged. The price covers its searches and page reads. Retail pay-as-you-go balance rate. SpecStream reports usage.charged_usd on the completed report; prefer that reported cost.',
+            'rates' => [
+                'research_requests' => ['amount' => '1', 'per' => '1'],
             ],
         ],
         'meta:muse-wonder-1.0' => [
