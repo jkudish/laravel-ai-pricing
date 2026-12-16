@@ -8,8 +8,8 @@ declare(strict_types=1);
  * before changing rates, units, identities, or provenance.
  */
 return [
-    'version' => 21,
-    'retrieved_at' => '2026-11-28T07:18:49+00:00',
+    'version' => 22,
+    'retrieved_at' => '2026-12-16T03:06:23+00:00',
     'effective_at' => null,
     'currency' => 'USD',
     'fallback_blocked' => [
@@ -2410,6 +2410,13 @@ return [
             'notes' => 'Checked 2026-09-10. Search API price per request.',
             'rates' => [
                 'requests' => ['amount' => '5', 'per' => '1000'],
+            ],
+        ],
+        'keenable:search' => [
+            'source' => 'https://docs.keenable.ai/pricing',
+            'notes' => 'Checked 2026-12-16. Keenable Search API (GET or POST /v1/search) with an API key: pro and realtime each cost USD 4 per 1,000 requests regardless of result count. The standard prepaid rate excludes allowances, organization-specific prices, dedicated capacity and pay-per-request. Failed calls and keyless calls are not billed. Prefer the reported usage.credits (USD 0.004 per credit) when present.',
+            'rates' => [
+                'requests' => ['amount' => '4', 'per' => '1000'],
             ],
         ],
         'dataforseo:chatgpt-llm-scraper-standard' => [
