@@ -146,6 +146,7 @@ The PHP v2 parity profiles use these pricing identities and dispositions:
 | `serpapi/search` | `serpapi:search` | Configured-only: rates and speed multipliers depend on the account plan. |
 | `serpbase/search` | `serpbase:search` | Configured-only: use the account's actual price per credit, not a public headline minimum. |
 | `serpbase/news` | `serpbase:news` | Configured-only: use the account's actual price per credit, not a public headline minimum. |
+| `serply-search/search` | `serply:search` | Configured-only: the per-request rate depends on the prepaid credit pack. |
 | `exa/research` | `exa:research` | Built-in Auto-effort ACU and search rates; fixed efforts and enrichment require their applicable rates. |
 | `gemini-deep/research` | `gemini:deep-research` | Unavailable: model, intermediate token, and tool quantities are provider-controlled. |
 | `grok`, `grok-x-only/x`, `grok-combined/combined` | `xai:grok-4.7` (or `xai:grok-4.6` for the previous model) | Built-in current Web Search and per-item X Search rates only; context-tiered model tokens remain partial or unavailable. |
@@ -204,6 +205,25 @@ identity with the account's current `credits` rate before using a hard budget:
 
 The example amount is illustrative only. Do not derive either configured rate
 from a public minimum; use the effective price for the consuming account.
+
+Serply deducts one prepaid credit per successful uncached request, and the
+rate depends on the pack bought (USD 2.00 down to 0.75 per 1,000 requests,
+checked 2026-12-16 against <https://serply.io/pricing>), so `serply:search` is
+unavailable by default. Configure its `requests` unit with the rate of the pack
+you use. Failed and cached requests are free, so pass `requests: 1` only for a
+successful uncached call:
+
+```php
+'prices' => [
+    'serply:search' => [
+        'requests' => [
+            'amount' => '0.98', // Replace with your pack's rate.
+            'per' => '1000',
+            'currency' => 'USD',
+        ],
+    ],
+],
+```
 
 Cloro bills credits at a plan-specific rate (USD 0.80 down to 0.36 per 1,000
 credits on monthly plans, checked 2026-11-27), so every Cloro identity is

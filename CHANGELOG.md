@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Pricing snapshot v22 adds `keenable:search` (USD 4 per 1,000 keyed requests, pro or realtime mode), checked 2026-12-16 against <https://docs.keenable.ai/pricing>. The estimate excludes free allowances and organization-specific rates; reported usage takes precedence.
+- Configured-only Serply identity `serply:search`, fallback-blocked until the account's per-request `requests` rate is configured, because the rate depends on the prepaid credit pack (USD 2.00 down to 0.75 per 1,000). Source: <https://serply.io/pricing> (checked 2026-12-16).
 
 ## [0.4.5] - 2026-11-28
 
