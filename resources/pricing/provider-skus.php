@@ -447,6 +447,9 @@ return [
         'serpapi:search',
         'serpbase:search',
         'serpbase:news',
+        // Serply bills prepaid credits, one per successful uncached request, at a
+        // pack-dependent rate; checked 2026-12-16 against https://serply.io/pricing.
+        'serply:search',
         // Cloro bills plan-priced credits per surface; checked 2026-11-27 against
         // https://cloro.dev/pricing and https://cloro.dev/docs/guides/providers.
         'cloro:chatgpt',
