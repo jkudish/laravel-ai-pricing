@@ -146,6 +146,8 @@ The PHP v2 parity profiles use these pricing identities and dispositions:
 | `serpapi/search` | `serpapi:search` | Configured-only: rates and speed multipliers depend on the account plan. |
 | `serpbase/search` | `serpbase:search` | Configured-only: use the account's actual price per credit, not a public headline minimum. |
 | `serpbase/news` | `serpbase:news` | Configured-only: use the account's actual price per credit, not a public headline minimum. |
+| `serply-search/search` | `serply:search` | Configured-only: the per-request rate depends on the prepaid credit pack. |
+| `serpbase-google-ai-mode/surface` | `serpbase:google-ai-mode` | Configured-only: 3 credits per request at the account's price per credit. |
 | `exa/research` | `exa:research` | Built-in Auto-effort ACU and search rates; fixed efforts and enrichment require their applicable rates. |
 | `gemini-deep/research` | `gemini:deep-research` | Unavailable: model, intermediate token, and tool quantities are provider-controlled. |
 | `grok`, `grok-x-only/x`, `grok-combined/combined` | `xai:grok-4.7` (or `xai:grok-4.6` for the previous model) | Built-in current Web Search and per-item X Search rates only; context-tiered model tokens remain partial or unavailable. |
@@ -188,8 +190,13 @@ SearchAPI charges successful searches at an account-plan-specific rate, so `sear
 
 After configuration, the resolver returns a Complete configured quote. A Google AI Overview workflow that makes two successful SearchAPI requests must pass `successful_search_request: 2`.
 
-SerpBase Search and News are also unavailable by default. Configure each
-identity with the account's current `credits` rate before using a hard budget:
+SerpBase Search, News and Google AI Mode are also unavailable by default.
+Configure each identity with the account's current `credits` rate before using
+a hard budget. Search and News use one credit per request; Google AI Mode uses
+three (since 2026-11-26, checked 2026-12-18 against
+<https://serpbase.dev/docs/google_ai_mode>), so pass `credits: 3` for it.
+Credits cost USD 0.25 to 0.50 per 1,000 depending on the plan or pack, about
+USD 0.001 per AI Mode answer:
 
 ```php
 'prices' => [
@@ -199,20 +206,41 @@ identity with the account's current `credits` rate before using a hard budget:
     'serpbase:news' => [
         'credits' => ['amount' => '0.00047', 'currency' => 'USD'],
     ],
+    'serpbase:google-ai-mode' => [
+        'credits' => ['amount' => '0.00047', 'currency' => 'USD'],
+    ],
 ],
 ```
 
 The example amount is illustrative only. Do not derive either configured rate
 from a public minimum; use the effective price for the consuming account.
 
-Cloro bills credits at a plan-specific rate (USD 0.80 down to 0.36 per 1,000
-credits on monthly plans, checked 2026-11-27), so every Cloro identity is
+Serply deducts one prepaid credit per successful uncached request, and the
+rate depends on the pack bought (USD 2.00 down to 0.75 per 1,000 requests,
+checked 2026-12-16 against <https://serply.io/pricing>), so `serply:search` is
+unavailable by default. Configure its `requests` unit with the rate of the pack
+you use. Failed and cached requests are free, so pass `requests: 1` only for a
+successful uncached call:
+
+```php
+'prices' => [
+    'serply:search' => [
+        'requests' => [
+            'amount' => '0.98', // Replace with your pack's rate.
+            'per' => '1000',
+            'currency' => 'USD',
+        ],
+    ],
+],
+```
+
+Cloro bills credits at a [plan-specific rate](https://cloro.com/pricing), so every Cloro identity is
 unavailable by default: `cloro:chatgpt`, `cloro:gemini`, `cloro:google-ai-mode`,
-`cloro:google-ai-overview`, `cloro:bing-ai-mode`, `cloro:google-search` and
-`cloro:google-news`. Configure the `credits` unit of each identity you use with
-your plan's per-credit rate. Pass the credits a call costs: the async base cost,
-plus 2 for a synchronous call. For example, on a plan that charges USD 0.80 per
-1,000 credits:
+`cloro:google-ai-overview`, `cloro:bing-ai-mode`, `cloro:meta-ai`,
+`cloro:google-search`, `cloro:google-news` and `cloro:bing-search`. Configure the `credits` unit of each identity you use with
+your plan's per-credit rate. Pass the [base credits and any add-ons](https://cloro.com/docs/guides/providers.md)
+for the request. Sync and async cost the same: for example, a base ChatGPT
+request costs 5 credits either way. On a plan that charges USD 0.80 per 1,000 credits:
 
 ```php
 'prices' => [

@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Pricing snapshot v22 adds `keenable:search` (USD 4 per 1,000 keyed requests, pro or realtime mode), checked 2026-12-16 against <https://docs.keenable.ai/pricing>. The estimate excludes free allowances and organization-specific rates; reported usage takes precedence.
+- Configured-only Serply identity `serply:search`, fallback-blocked until the account's per-request `requests` rate is configured, because the rate depends on the prepaid credit pack (USD 2.00 down to 0.75 per 1,000). Source: <https://serply.io/pricing> (checked 2026-12-16).
+- Configured-only Cloro identities `cloro:meta-ai` and `cloro:bing-search`, fallback-blocked like the other Cloro identities until the account's per-credit `credits` rate is configured. Sources: <https://cloro.dev/pricing>, <https://cloro.dev/docs/guides/providers> (checked 2026-12-16).
+- Configured-only SerpBase identity `serpbase:google-ai-mode`, fallback-blocked until the account's `credits` rate is configured. Google AI Mode uses 3 credits per request since 2026-11-26, and credits cost USD 0.25 to 0.50 per 1,000 depending on plan or pack. Source: <https://serpbase.dev/docs/google_ai_mode> and <https://serpbase.dev/pricing> (checked 2026-12-18).
+- Pricing snapshot v22 (retrieved 2026-12-16) adds SpecStream, checked 2026-12-16 against <https://specstream.ai/docs/web-search> and <https://specstream.ai/docs/research>:
+  - `specstream:search` (USD 5 per 1,000 calls) and `specstream:search-fast` (USD 1 per 1,000), each for up to 10 results, plus `additional_result_blocks` at USD 0.006 and 0.0012 per started block of 10 further results.
+  - `specstream:research-quick`, `-standard` and `-deep` at a fixed USD 0.10, 0.30 and 1 per delivered report (`research_requests`).
+
 ## [0.4.5] - 2026-11-28
 
 ### Added

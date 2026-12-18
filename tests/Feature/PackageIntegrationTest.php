@@ -140,7 +140,7 @@ it('preserves configured override precedence for every DataForSEO package SKU', 
 
 it('requires the configured Cloro per-credit rate before returning a complete quote', function (): void {
     $identity = new ModelIdentity('cloro', 'chatgpt');
-    $usage = new Usage(['credits' => 7]);
+    $usage = new Usage(['credits' => 5]);
 
     $unconfigured = app(CostResolver::class)->resolve(new PricingObservation($identity, $usage));
 
@@ -156,7 +156,7 @@ it('requires the configured Cloro per-credit rate before returning a complete qu
 
     expect($unconfigured->cost)->toBeNull()
         ->and($unconfigured->completeness->value)->toBe('unavailable')
-        ->and((string) $configured->cost?->amount)->toBe('0.0056')
+        ->and((string) $configured->cost?->amount)->toBe('0.004')
         ->and($configured->completeness->value)->toBe('complete');
 });
 

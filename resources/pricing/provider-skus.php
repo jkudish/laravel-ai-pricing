@@ -8,8 +8,8 @@ declare(strict_types=1);
  * before changing rates, units, identities, or provenance.
  */
 return [
-    'version' => 21,
-    'retrieved_at' => '2026-11-28T07:18:49+00:00',
+    'version' => 22,
+    'retrieved_at' => '2026-12-16T03:06:23+00:00',
     'effective_at' => null,
     'currency' => 'USD',
     'fallback_blocked' => [
@@ -447,13 +447,21 @@ return [
         'serpapi:search',
         'serpbase:search',
         'serpbase:news',
-        // Cloro bills plan-priced credits per surface; checked 2026-11-27 against
-        // https://cloro.dev/pricing and https://cloro.dev/docs/guides/providers.
+        // Serply bills prepaid credits, one per successful uncached request, at a
+        // pack-dependent rate; checked 2026-12-16 against https://serply.io/pricing.
+        'serply:search',
+        // SerpBase Google AI Mode costs 3 account-priced credits per request since
+        // 2026-11-26; checked 2026-12-18 against https://serpbase.dev/docs/google_ai_mode.
+        'serpbase:google-ai-mode',
+        // Cloro bills plan-priced credits per surface, with no sync surcharge;
+        // checked 2026-12-18 against https://cloro.com/docs/guides/providers.md.
         'cloro:chatgpt',
         'cloro:gemini',
         'cloro:google-ai-mode',
         'cloro:google-ai-overview',
         'cloro:bing-ai-mode',
+        'cloro:meta-ai',
+        'cloro:bing-search',
         'cloro:google-search',
         'cloro:google-news',
         'gemini:deep-research',
@@ -2412,6 +2420,13 @@ return [
                 'requests' => ['amount' => '5', 'per' => '1000'],
             ],
         ],
+        'keenable:search' => [
+            'source' => 'https://docs.keenable.ai/pricing',
+            'notes' => 'Checked 2026-12-16. Keenable Search API (GET or POST /v1/search) with an API key: pro and realtime each cost USD 4 per 1,000 requests regardless of result count. The standard prepaid rate excludes allowances, organization-specific prices, dedicated capacity and pay-per-request. Failed calls and keyless calls are not billed. Prefer the reported usage.credits (USD 0.004 per credit) when present.',
+            'rates' => [
+                'requests' => ['amount' => '4', 'per' => '1000'],
+            ],
+        ],
         'dataforseo:chatgpt-llm-scraper-standard' => [
             'source' => 'https://dataforseo.com/pricing/ai-optimization/llm-scraper',
             'notes' => 'Checked 2026-09-06. Base normal-priority Standard price per result page. One requests unit is one billable task/result-page submission; retrieval GETs are free. Excludes high-priority, bulk, HTML, rectangle, and surcharged options. Estimate only; actual provider cost wins and failures may be charged.',
@@ -3603,6 +3618,43 @@ return [
                 'screenshot_urls' => ['amount' => '0.05', 'per' => '1'],
                 'code_executions' => ['amount' => '0.1', 'per' => '1'],
                 'additional_deliverables' => ['amount' => '0.1', 'per' => '1'],
+            ],
+        ],
+        'specstream:search' => [
+            'source' => 'https://specstream.ai/docs/web-search',
+            'notes' => 'Checked 2026-12-16. SpecStream Search API (GET or POST /v1/web-search) with speed=default: USD 5 per 1,000 calls of up to 10 results. num above 10 adds USD 0.006 for each started block of 10 further results, so additional_result_blocks counts started blocks (num 11 to 20 is one block), not results. compact and passages carry no published surcharge. Retail pay-as-you-go balance rate; search packs and top-up bonuses are account terms and are not applied. SpecStream reports price_usd on every reply; prefer that reported cost.',
+            'rates' => [
+                'requests' => ['amount' => '5', 'per' => '1000'],
+                'additional_result_blocks' => ['amount' => '0.006', 'per' => '1'],
+            ],
+        ],
+        'specstream:search-fast' => [
+            'source' => 'https://specstream.ai/docs/web-search',
+            'notes' => 'Checked 2026-12-16. SpecStream Search API (GET or POST /v1/web-search) with speed=fast: USD 1 per 1,000 calls of up to 10 results. num above 10 adds USD 0.0012 for each started block of 10 further results, so additional_result_blocks counts started blocks (num 11 to 20 is one block), not results. compact and passages carry no published surcharge. Retail pay-as-you-go balance rate; search packs and top-up bonuses are account terms and are not applied. SpecStream reports price_usd on every reply; prefer that reported cost.',
+            'rates' => [
+                'requests' => ['amount' => '1', 'per' => '1000'],
+                'additional_result_blocks' => ['amount' => '0.0012', 'per' => '1'],
+            ],
+        ],
+        'specstream:research-quick' => [
+            'source' => 'https://specstream.ai/docs/research',
+            'notes' => 'Checked 2026-12-16. SpecStream research report (POST /v1/research) at depth=quick: one fixed USD 0.1 per delivered report, taken from the balance once when the report completes; a cancelled report is not charged. The price covers its searches and page reads. Retail pay-as-you-go balance rate. SpecStream reports usage.charged_usd on the completed report; prefer that reported cost.',
+            'rates' => [
+                'research_requests' => ['amount' => '0.1', 'per' => '1'],
+            ],
+        ],
+        'specstream:research-standard' => [
+            'source' => 'https://specstream.ai/docs/research',
+            'notes' => 'Checked 2026-12-16. SpecStream research report (POST /v1/research) at depth=standard: one fixed USD 0.3 per delivered report, taken from the balance once when the report completes; a cancelled report is not charged. The price covers its searches and page reads. Retail pay-as-you-go balance rate. SpecStream reports usage.charged_usd on the completed report; prefer that reported cost.',
+            'rates' => [
+                'research_requests' => ['amount' => '0.3', 'per' => '1'],
+            ],
+        ],
+        'specstream:research-deep' => [
+            'source' => 'https://specstream.ai/docs/research',
+            'notes' => 'Checked 2026-12-16. SpecStream research report (POST /v1/research) at depth=deep: one fixed USD 1 per delivered report, taken from the balance once when the report completes; a cancelled report is not charged. The price covers its searches and page reads. Retail pay-as-you-go balance rate. SpecStream reports usage.charged_usd on the completed report; prefer that reported cost.',
+            'rates' => [
+                'research_requests' => ['amount' => '1', 'per' => '1'],
             ],
         ],
         'meta:muse-wonder-1.0' => [
