@@ -146,6 +146,7 @@ The PHP v2 parity profiles use these pricing identities and dispositions:
 | `serpapi/search` | `serpapi:search` | Configured-only: rates and speed multipliers depend on the account plan. |
 | `serpbase/search` | `serpbase:search` | Configured-only: use the account's actual price per credit, not a public headline minimum. |
 | `serpbase/news` | `serpbase:news` | Configured-only: use the account's actual price per credit, not a public headline minimum. |
+| `serpbase-google-ai-mode/surface` | `serpbase:google-ai-mode` | Configured-only: 3 credits per request at the account's price per credit. |
 | `exa/research` | `exa:research` | Built-in Auto-effort ACU and search rates; fixed efforts and enrichment require their applicable rates. |
 | `gemini-deep/research` | `gemini:deep-research` | Unavailable: model, intermediate token, and tool quantities are provider-controlled. |
 | `grok`, `grok-x-only/x`, `grok-combined/combined` | `xai:grok-4.7` (or `xai:grok-4.6` for the previous model) | Built-in current Web Search and per-item X Search rates only; context-tiered model tokens remain partial or unavailable. |
@@ -188,8 +189,13 @@ SearchAPI charges successful searches at an account-plan-specific rate, so `sear
 
 After configuration, the resolver returns a Complete configured quote. A Google AI Overview workflow that makes two successful SearchAPI requests must pass `successful_search_request: 2`.
 
-SerpBase Search and News are also unavailable by default. Configure each
-identity with the account's current `credits` rate before using a hard budget:
+SerpBase Search, News and Google AI Mode are also unavailable by default.
+Configure each identity with the account's current `credits` rate before using
+a hard budget. Search and News use one credit per request; Google AI Mode uses
+three (since 2026-11-26, checked 2026-12-18 against
+<https://serpbase.dev/docs/google_ai_mode>), so pass `credits: 3` for it.
+Credits cost USD 0.25 to 0.50 per 1,000 depending on the plan or pack, about
+USD 0.001 per AI Mode answer:
 
 ```php
 'prices' => [
@@ -197,6 +203,9 @@ identity with the account's current `credits` rate before using a hard budget:
         'credits' => ['amount' => '0.00047', 'currency' => 'USD'],
     ],
     'serpbase:news' => [
+        'credits' => ['amount' => '0.00047', 'currency' => 'USD'],
+    ],
+    'serpbase:google-ai-mode' => [
         'credits' => ['amount' => '0.00047', 'currency' => 'USD'],
     ],
 ],

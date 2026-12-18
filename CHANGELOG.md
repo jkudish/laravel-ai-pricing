@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Configured-only SerpBase identity `serpbase:google-ai-mode`, fallback-blocked until the account's `credits` rate is configured. Google AI Mode uses 3 credits per request since 2026-11-26, and credits cost USD 0.25 to 0.50 per 1,000 depending on plan or pack. Source: <https://serpbase.dev/docs/google_ai_mode> and <https://serpbase.dev/pricing> (checked 2026-12-18).
+
 ## [0.4.5] - 2026-11-28
 
 ### Added
