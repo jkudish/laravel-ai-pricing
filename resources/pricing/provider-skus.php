@@ -450,6 +450,9 @@ return [
         // Serply bills prepaid credits, one per successful uncached request, at a
         // pack-dependent rate; checked 2026-12-16 against https://serply.io/pricing.
         'serply:search',
+        // SerpBase Google AI Mode costs 3 account-priced credits per request since
+        // 2026-11-26; checked 2026-12-18 against https://serpbase.dev/docs/google_ai_mode.
+        'serpbase:google-ai-mode',
         // Cloro bills plan-priced credits per surface; checked 2026-11-27 against
         // https://cloro.dev/pricing and https://cloro.dev/docs/guides/providers.
         'cloro:chatgpt',
