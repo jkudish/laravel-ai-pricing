@@ -8,8 +8,8 @@ declare(strict_types=1);
  * before changing rates, units, identities, or provenance.
  */
 return [
-    'version' => 21,
-    'retrieved_at' => '2026-11-28T07:18:49+00:00',
+    'version' => 22,
+    'retrieved_at' => '2026-12-19T22:00:00+00:00',
     'effective_at' => null,
     'currency' => 'USD',
     'fallback_blocked' => [
@@ -890,7 +890,7 @@ return [
         ],
         'openrouter:google/gemini-3.8-flash-standard' => [
             'source' => 'https://openrouter.ai/api/v1/models/google/gemini-3.8-flash-20260902/endpoints',
-            'notes' => 'Checked 2026-10-13. Bound billing basis for OpenRouter Gemini 3.8 Flash canonical google/gemini-3.8-flash-20260902, standard default routing only to google-ai-studio or google-vertex/global. Excludes /flex, /priority, :batch, service_tier, :nitro and :floor. Every standard global endpoint agrees on token rates; no prompt override. Input includes modalities at the same rate, with exclusive cache-read partitions; reasoning is included in output. The catalog cache-write value has unverified storage semantics; no per-token write fee is inferred. Explicit cache storage and server tools remain missing. Google announces a January 1, 2027 price change at https://ai.google.dev/gemini-api/docs/pricing, but future OpenRouter endpoint rates are not published, so this basis expires at 2027-01-01T00:00Z (UTC assumed because Google specifies no timezone) instead of borrowing native future prices. Re-review at the boundary and on endpoint churn. Only snapshot or configured override may price this basis; not an alias.',
+            'notes' => 'Checked 2026-12-19. Bound billing basis for OpenRouter Gemini 3.8 Flash canonical google/gemini-3.8-flash-20260902, standard default routing only to google-ai-studio or google-vertex/global. Excludes /flex, /priority, :batch, service_tier, :nitro and :floor. Every standard global endpoint agrees on token rates; no prompt override. Input includes modalities at the same rate, with exclusive cache-read partitions; reasoning is included in output. The catalog cache-write value has unverified storage semantics; no per-token write fee is inferred. Explicit cache storage and server tools remain missing. Through 2026-12-31 the endpoint catalog publishes USD 0.75/M input, 0.075/M cached input and 3.75/M output, identical to Google\'s direct paid-tier rates. Google publishes doubled rates from January 1, 2027 (1.50/M, 0.15/M, 7.50/M) at https://ai.google.dev/gemini-api/docs/pricing; OpenRouter had not yet published its successor rates on 2026-12-19. Exception to the no-borrowing rule: because these endpoints pass Google\'s rates through unchanged, the second window borrows Google\'s announced 2027 rates instead of expiring. Re-check the endpoint catalog after 2027-01-01 and compare provider-reported usage.cost with this basis; correct the window if OpenRouter bills differently. UTC is assumed because Google specifies no timezone. Re-review on endpoint churn. Only snapshot or configured override may price this basis; not an alias.',
             'rate_windows' => [
                 [
                     'effective_from' => null,
@@ -899,6 +899,15 @@ return [
                         'input_tokens' => ['amount' => '0.75', 'per' => '1000000'],
                         'cached_input_tokens' => ['amount' => '0.075', 'per' => '1000000'],
                         'output_tokens' => ['amount' => '3.75', 'per' => '1000000'],
+                    ],
+                ],
+                [
+                    'effective_from' => '2027-01-01T00:00:00+00:00',
+                    'effective_until' => null,
+                    'rates' => [
+                        'input_tokens' => ['amount' => '1.50', 'per' => '1000000'],
+                        'cached_input_tokens' => ['amount' => '0.15', 'per' => '1000000'],
+                        'output_tokens' => ['amount' => '7.50', 'per' => '1000000'],
                     ],
                 ],
             ],

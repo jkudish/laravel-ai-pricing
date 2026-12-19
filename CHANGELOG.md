@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Behavior change:** `openrouter:google/gemini-3.8-flash-standard` no longer expires at 2027-01-01T00:00Z. Pricing snapshot v22 (retrieved 2026-12-19) adds a second window from then at Google's announced doubled rates: USD 1.50/M input, 0.15/M cached input and 7.50/M output. OpenRouter's standard global endpoints pass Google's rates through unchanged, but OpenRouter had not published its 2027 rates on 2026-12-19, so this window is an owner-approved exception to the no-borrowing rule. Re-check the endpoint catalog after the change.
+
 ## [0.4.5] - 2026-11-28
 
 ### Added
