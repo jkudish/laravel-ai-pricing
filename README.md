@@ -294,7 +294,7 @@ Additional reviewed bases cover specialized endpoints:
 | `gemini` | `veo-3.1-lite-generate-preview-standard-{720p,1080p}-audio` | Lite model variant; `billable_video_seconds` at USD 0.05 and 0.08/second respectively. No 4K basis. |
 | `gemini` | `lyria-3.5-standard-full-song` | Paid standard Interactions API; `billable_songs` at USD 0.08 per full song. Response blocks, lyrics, tokens, and duration do not establish a song count. |
 | `cloudflare` | `@cf/cloudflare/clef-omni` (equivalent short selector `clef-omni`) | Workers AI retail paid usage, USD 0.15/M input tokens and free output; no per-request deduction of the shared free allowance. |
-| `openrouter` | `google/gemini-3.8-flash-standard` | Reviewed global standard endpoint rates, not flex or priority. Expires at 2027-01-01T00:00Z; future OpenRouter rates must be reviewed separately. Cache writes remain unpriced. |
+| `openrouter` | `google/gemini-3.8-flash-standard` | Reviewed global standard endpoint rates, not flex or priority: 0.75/M input, 3.75/M output through 2026-12-31, then Google's announced 1.50/M and 7.50/M from 2027-01-01T00:00Z, before OpenRouter publishes them. Cache writes remain unpriced. |
 
 An OpenAI model card's per-minute estimate does not establish duration billing. `gpt-transcribe`, `gpt-live-transcribe`, and `gpt-realtime-whisper` remain unavailable until exact billing rates and units can be verified. Likewise, OpenRouter's Nano Banana image-output field remains ambiguous and cannot supply a safe image quote.
 
