@@ -115,19 +115,20 @@ it('prices announced native changes at both UTC boundaries and reserves the high
 ]);
 
 it('prices the reviewed OpenRouter basis at Google\'s announced 2027 rates', function (): void {
-    $usage = new Usage(['input_tokens' => 2000, 'cached_input_tokens' => 3000, 'output_tokens' => 4000]);
+    $usage = new Usage(['input_tokens' => 2000, 'cached_input_tokens' => 3000, 'cache_write_input_tokens' => 1000, 'output_tokens' => 4000]);
     $model = 'google/gemini-3.8-flash-standard';
     $resolver = app(ResponseCostResolver::class);
     $before = $resolver->quote('openrouter', $model, $usage, at: new DateTimeImmutable('2026-12-31T23:59:59Z'));
     $after = $resolver->quote('openrouter', $model, $usage, at: new DateTimeImmutable('2027-01-01T00:00:00Z'));
     $crossing = $resolver->quote('openrouter', $model, $usage, at: new DateTimeImmutable('2026-12-31T23:59:59Z'), until: new DateTimeImmutable('2027-01-01T00:00:01Z'));
 
-    // 2000 x 0.75 + 3000 x 0.075 + 4000 x 3.75 per million, then every rate doubled.
-    expect($before->amount?->isEqualTo('0.016725'))->toBeTrue()
+    // 2000 x 0.75 + 3000 x 0.075 + 1000 x 0.7916666666666667 + 4000 x 3.75 per million; then input, cached input and
+    // output double and a write is input 1.50 plus 5 minutes of storage at USD 1.00 per million token-hours.
+    expect($before->amount?->isEqualTo('0.0175166666666666667'))->toBeTrue()
         ->and($before->completeness)->toBe(CostCompleteness::Complete)
-        ->and($after->amount?->isEqualTo('0.03345'))->toBeTrue()
+        ->and($after->amount?->isEqualTo('0.0350333333333333333'))->toBeTrue()
         ->and($after->completeness)->toBe(CostCompleteness::Complete)
-        ->and($crossing->amount?->isEqualTo('0.03345'))->toBeTrue()
+        ->and($crossing->amount?->isEqualTo('0.0350333333333333333'))->toBeTrue()
         ->and($crossing->provenance?->toArray()['rate_windows'] ?? [])->toHaveCount(2);
 });
 
@@ -259,7 +260,7 @@ it('provides reviewed package pricing for stable provider SKUs', function (strin
         ->and($definition?->identity->toArray())->toBe(['provider' => $provider, 'model' => $sku])
         ->and((string) $definition?->rates[$unit]->amount)->toBe($amount)
         ->and((string) $definition?->rates[$unit]->per)->toBe($per)
-        ->and($definition?->retrievedAt?->format('Y-m-d'))->toBe('2026-12-19')
+        ->and($definition?->retrievedAt?->format('Y-m-d'))->toBe('2026-12-31')
         ->and($definition?->effectiveAt)->toBeNull()
         ->and($definition?->sourceReference)->toStartWith('https://');
 })->with([
@@ -516,13 +517,13 @@ it('quotes every DataForSEO task SKU with exact decimal pricing and provenance',
         ->and((string) $definition?->rates['requests']->amount)->toBe($amount)
         ->and((string) $definition?->rates['requests']->per)->toBe('1')
         ->and($definition?->sourceReference)->toBe($source)
-        ->and($definition?->retrievedAt?->format(DATE_ATOM))->toBe('2026-12-19T22:00:00+00:00')
+        ->and($definition?->retrievedAt?->format(DATE_ATOM))->toBe('2026-12-31T06:00:00+00:00')
         ->and($definition?->effectiveAt)->toBeNull()
         ->and((string) $single->cost?->amount)->toBe($amount)
         ->and($single->completeness)->toBe(CostCompleteness::Complete)
         ->and($single->source)->toBe(PricingSource::ProviderNative)
         ->and($single->provenance?->reference)->toBe($source)
-        ->and($single->provenance?->retrievedAt?->format(DATE_ATOM))->toBe('2026-12-19T22:00:00+00:00')
+        ->and($single->provenance?->retrievedAt?->format(DATE_ATOM))->toBe('2026-12-31T06:00:00+00:00')
         ->and((string) $multiple->cost?->amount)->toBe($multipleAmount)
         ->and($multiple->completeness)->toBe(CostCompleteness::Complete);
 })->with([
@@ -542,8 +543,8 @@ it('keeps the six DataForSEO identities distinct and records their actual review
         ARRAY_FILTER_USE_KEY,
     );
 
-    expect($snapshot['version'])->toBe(22)
-        ->and($snapshot['retrieved_at'])->toBe('2026-12-19T22:00:00+00:00')
+    expect($snapshot['version'])->toBe(23)
+        ->and($snapshot['retrieved_at'])->toBe('2026-12-31T06:00:00+00:00')
         ->and(array_keys($prices))->toBe([
             'dataforseo:chatgpt-llm-scraper-standard',
             'dataforseo:chatgpt-llm-scraper-live',
@@ -562,7 +563,7 @@ it('retains a per-SKU source review date when assembling a newer snapshot', func
     $snapshot = packagePricingSnapshot();
 
     foreach ($snapshot['prices'] as $price) {
-        expect($price['notes'] ?? null)->toMatch('/Checked 2026-(?:09-(?:03|06|10|17|18|23|26|28)|10-(?:09|10|11|13|14|19|30)|11-28|12-19)\./');
+        expect($price['notes'] ?? null)->toMatch('/Checked 2026-(?:09-(?:03|06|10|17|18|23|26|28)|10-(?:09|10|11|13|14|19|30)|11-28|12-19|12-31)\./');
     }
 });
 
@@ -593,7 +594,7 @@ it('quotes reviewed eval billing bases with exact decimals and provenance withou
         ->and($complete->completeness)->toBe(CostCompleteness::Complete)
         ->and($complete->source)->toBe(PricingSource::ProviderNative)
         ->and($complete->provenance?->reference)->toBe($source)
-        ->and($definition->retrievedAt?->format(DATE_ATOM))->toBe('2026-12-19T22:00:00+00:00')
+        ->and($definition->retrievedAt?->format(DATE_ATOM))->toBe('2026-12-31T06:00:00+00:00')
         ->and($definition->effectiveAt)->toBeNull()
         ->and(packagePricingSnapshot()['prices'][$key]['notes'] ?? '')->toContain(str_starts_with($key, 'cloudflare:') ? 'Checked 2026-10-13.' : 'Checked 2026-10-09.')
         ->and($partial->cost?->amount->isEqualTo($expectedCost))->toBeTrue()

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Behavior change:** `openrouter:google/gemini-3.8-flash-standard` now prices `cache_write_input_tokens` in both windows: input plus 5 minutes of cache storage, as OpenRouter documents for Gemini (0.7916666666666667/M through 2026-12-31, 1.5833333333333333/M from 2027-01-01T00:00Z, when Google doubles the storage price). The catalog's `input_cache_write` is the storage part only and is not used as the write rate. Before, a usage that included cache writes quoted incomplete; a usage without them costs exactly what it did. Pricing snapshot v23 (retrieved 2026-12-31). The 2027 write rate is borrowed from Google's storage price until OpenRouter publishes its own; re-check the endpoint catalog after the change.
+
 ## [0.4.6] - 2026-12-19
 
 ### Changed
